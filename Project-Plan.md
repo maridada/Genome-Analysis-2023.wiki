@@ -5,15 +5,15 @@
 The objective of this project is to replicate the investigation in the scientific paper titled “Metabolic roles of uncultivated bacterioplankton lineages in the Northern Gulf of Mexico(nGom)’dead zone’”. This study aims to identify bacteria in different regions of the dead zones in the Northern Gulf of Mexico and to determine their metabolic activities by re-analysing the data in a similar way like the authors of the above-mentioned paper.
 
 ## Basic analyses and software:
-|S/No| Analysis | Software |
-|--| -------- | -------- |
-|1 | Reads preprocessing; trimming+ quality check (before and after) | FastQC, Trimmomatic, |
-|2 | Metagenome assembly. | Megahit, Trinity, Quast | 
-|3 | Binning | Metabat |
-|4 | Quality check of assembly and bins | CheckM |
-|5 | Basic phylogenetic placement of bins (Taxonomic ID) | Phylophlan/BWA |
-|6 | Functional annotation | Braker |
-|7 | Analysis of activity (expression level) of different bins | R-Programme |
+|S/No| Analysis | Software | Time| Date|
+|--| -------- | -------- |---| ----|
+|1 | Reads quality check | FastQC | 15m| 31/03
+|2 | Metagenome assembly | Megahit | 6h| 13-14/04 
+|3 | Binning | Metabat | 30min| 18/04
+|4 | Evaluation of assembly and bins | CheckM/Quast | 2h/45m | 19/04
+|5 | Functional annotation | prokka | 1h | 25/04
+|6 | Phylogenetic placement | Phylophlan | 6h | 25-26/04
+|7 | Aligner | BWA | 4-6h| 02/05
 
 Extra analyses:
 * Abundance of different organisms/bins.
