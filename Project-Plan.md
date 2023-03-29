@@ -26,25 +26,19 @@ Extra analyses:
 
 ## Order of Analysis:
 The order of the analysis would typically be:
-1. Reads preprocessing: Trimmomatic or FastQC will be used to remove adapter sequences, low quality bases, and reads below a certain length threshold. The output will be a set of high quality reads.
-2. Metagenome assembly; Megahit, Trinity, or Quast will be used to assemble the high quality reads into contigs
-3. Binning; Metabat will be used to cluster contigs into genomic bins
-4. Quality check of assembly and bins to assess the completeness and contamination of the genomic bins and assign them to taxonomic units using CheckM.
-5. Basic phylogenetic placement of bins (Taxonomic ID) using Phylophlan/BWA.
-6. Functional annotation and identification of genes using Braker.
-7. Analysis of activity (expression level) of different bins using R-programming.
+1. Reads quality check: It involves assessing the quality of the raw sequencing reads generated from a metagenomic sample. The quality check step is important because it helps to identify any issues with the sequencing data that may impact downstream analysis.
+2. Metagenome assembly: The high-quality reads are assembled into contiguous sequences called contigs, using megahit which may attempt to reconstruct the original DNA sequences from the overlapping reads.
+3. Binning: The assembled contigs will be assigned to their respective organisms and it involves grouping the contigs based on sequence similarity, coverage, and other features.
+4. Evaluation of assembly and bins: In this step, the quality of the assembly and bins is evaluated using various metrics such as completeness, contiguity, and accuracy. This helps to ensure that the assembly and binning process was successful.
+5. Functional annotation: prediction of the functions of contigs. This involves comparing the contig sequences to existing databases of known genes and proteins.
+6. Phylogenetic placement: This step involves placing the assembled contigs and predicted genes/proteins into a phylogenetic context. This is done by comparing their sequences to those of known organisms in a phylogenetic tree.
+7. Aligner: This step involves aligning the assembled contigs to a reference genome, which can help to identify any differences or similarities between the metagenomic sample and known organisms.
 
-![ga pp](https://user-images.githubusercontent.com/128643923/228319754-ae26417c-cd67-46fd-afa9-2e402ec0ada4.png)
+![ga pp](https://user-images.githubusercontent.com/128643923/228534536-de123bd0-d94b-47ee-845f-4fed1305c947.png)
 
 ## Input and Output Data:
 **Input data:** a trimmed sub-set of sequencing reads of bacterioplankton samples collected in the dead zone of Northern Gulf of Mexico downloaded from the NCBI Sequence Read Archive (SRA).
 **Output data:** Genomic binned contigs with taxonomic and functional annotations
 
-## To note;
-* **Impact of Subset of Data:** The use of a subset of data may influence the outcome of the results. However, it is still possible to make meaningful conclusions based on the analysis of a representative subset of the data.
-* **Importance of Trimming Raw Sequencing Reads:** Trimming raw sequencing reads is important to remove low quality data that can lead to errors in downstream analysis. It also reduces the computational time required for subsequent analysis.
-* **Metagenome Assembly vs Eukaryotic Genome Assembly:** Metagenome assembly and eukaryotic genome assembly are two different approaches to sequencing and analyzing genetic material. Metagenome assembly is different from eukaryotic genome assembly in that metagenome assembly involves the assembly of sequences from multiple organisms, while eukaryotic genome assembly involves the assembly of sequences from a single organism.  
-Eukaryotic genome assembly involves sequencing the entire genome of a single organism and then assembling the sequence reads into a complete genome. This is typically done using high-coverage sequencing technologies, such as Illumina or PacBio, and involves multiple rounds of assembly and error correction. Metagenome assembly, on the other hand, involves sequencing and assembling genetic material from multiple organisms in a complex community, such as a microbial community. Metagenome assembly can be done using a variety of sequencing technologies, including Illumina, PacBio, and Oxford Nanopore. The resulting metagenome assembly consists of numerous contigs, which represent a mixture of sequences from different organisms in the community.
-Metagenome assembly is a more challenging task because of the complexity of the mixture of sequences from multiple organisms. In addition, metagenome assembly often requires more advanced computational techniques, such as binning and taxonomic classification, to identify and separate sequences from different organisms in the community. Despite these challenges, metagenome assembly is a powerful tool for understanding the structure and function of microbial communities in various environments.
-* **Binning:** Binning involves clustering contigs based on their coverage and composition to generate genomic bins representing different bacterial species.
-
+## Data Management Plan
+![data mngt plan](https://user-images.githubusercontent.com/128643923/228557270-591953e3-49eb-4a66-b1a3-1e27ed049b43.png)
