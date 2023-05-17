@@ -1,17 +1,22 @@
 # Introduction
+
 ### All our findings and analyses were based on the paper:
-### Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone” by J. Cameron Thrash et al (2017)
+
+## Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone” by J. Cameron Thrash et al (2017)
 We performed this study in order to enhance our knowledge of the active microbial community in the Northern Gulf of Mexico (nGOM) by detailing the metabolic potential and gene expression activity for uncultivated lineages across different low DO sites. The goal of the study was to shed light on how uncultivated bacterioplankton lineages function metabolically in the nGOM dead zone1.
+
 As stated in the paper, water samples were taken from six different locations and filtered with a peristaltic pump. Two of them show oxic dissolved oxygen concentrations, whereas the other two show hypoxic dissolved oxygen concentrations. After filtering, DNA and RNA were extracted and sequenced separately with Illumina HiSeq 2000 Sequencing Systems generating 100 bp, paired-end reads.
+
 In this report, I will present my results for the following analyses:
-•	Reads quality check
-•	Preprocessing; Trimming of RNA reads
-•	Metagenome assembly and evaluation
-•	Binning and evaluation
-•	Functional annotation
-•	Phylogenetic placement of bins.
-•	Analysis of activity (expression level & differential expression) of the different bins
+* Reads quality check
+* Preprocessing; Trimming of RNA reads
+* Metagenome assembly and evaluation
+* Binning and evaluation
+* Functional annotation
+* Phylogenetic placement of bins.
+* Analysis of activity (expression level & differential expression) of the different bins
 ________________________________________
+
 # Reads Preprocessing and Quality Check
 Quality Check
 It is not advisable to use the raw data as the quality of the reads may not be perfect, as such we were provided with already trimmed reads to run analyses
