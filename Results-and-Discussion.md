@@ -46,27 +46,18 @@ The output was a final.contigs.fa file which was used as the input file in Metaq
 
 ![image](https://github.com/maridada/Genome-Analysis-2023/assets/128643923/05ac2001-60c0-4db4-b152-767c66ea03d6)
 
-
- 
-However, there are a few observations that can be made:
-Misassemblies: The assembly has 10 misassemblies, all of which are categorized as interspecies translocations. This suggests that there are structural errors or rearrangements between contigs from different species or organisms in the sample.
-Misassembled contigs: Out of the total misassemblies, 7 contigs are identified as misassembled, with a combined length of 4,408 bp. These contigs likely contain errors or inaccuracies in their assembly.
+Based on these observations, the assembly appears to have several misassemblies, a significant number of unaligned and potentially misassembled contigs, and relatively high mismatch and indel rates. These factors collectively indicate that the assembly may have limitations.
+Genome fraction: The assembled metagenome represents only 0.053% of the combined reference.
+Misassemblies: The presence of 10 misassemblies which seem to be categorized as interspecies translocations.
+Misassembled contigs: Out of the total misassemblies, 7 contigs are identified as misassembled. These contigs likely contain errors or inaccuracies in their assembly.
 Unaligned contigs: The assembly includes a significant number of unaligned contigs. Specifically, there are 56,498 fully unaligned contigs with a total length of 57,346,382 bp. Additionally, there are 86 partially unaligned contigs with a length of 124,285 bp. These unaligned contigs indicate portions of the assembly that do not align to any reference genomes.
-Mismatches and indels: The assembly has 4,916 mismatches and 132 indels. The length of the indels is reported as 220 bp. The number of mismatches per 100 kbp is 4,538.53, and the number of indels per 100 kbp is 121.86. This suggests the presence of errors, variations, or gaps within the assembled sequences.
-
-Statistics without reference: The assembly consists of a total of 56,730 contigs. Among them, 13,703 contigs have a length of at least 1,000 bp, and 7 contigs are longer than 50,000 bp. The largest contig in the assembly is 133,831 bp.
-
-Based on these observations, the assembly appears to have several misassemblies, a significant number of unaligned and potentially misassembled contigs, and relatively high mismatch and indel rates. These factors collectively indicate that the assembly may have limitations and room for improvement.
-Genome fraction: The assembled metagenome represents only 0.053% of the combined reference. This suggests that the assembly may be incomplete and has not captured a significant portion of the known genomes in the sample.
-
-Misassemblies: The presence of 10 misassemblies indicates potential structural errors or inaccuracies in the assembly. Misassemblies can impact the accuracy and integrity of the reconstructed sequences.
-Mismatches and indels: The high number of mismatches and indels per 100 kbp suggests the presence of errors, variations, or gaps within the assembled sequences. This can affect the overall quality and reliability of the assembly.
-Duplication ratio: The duplication ratio of 1.919 suggests the presence of duplications or repetitive regions in the assembly. This may indicate potential artifacts or challenges in accurately resolving repetitive sequences.
+Mismatches and indels: The assembly has 4,916 mismatches and 132 indels. The length of the indels is reported as 220 bp. The number of mismatches per 100 kbp is 4,538.53, and the number of indels per 100 kbp is 121.86. This suggests the presence of errors, variations, or gaps within the assembled sequences. This high number of mismatches and indels per 100 kbp suggests the presence of errors, variations, or gaps within the assembled sequences.
+Duplication ratio: The duplication ratio of 1.919 suggests the presence of duplications or repetitive regions in the assembly.
 
 # Binning
 After assembling reads, we have to distinguish the different organisms that are present in our sample. For this task, we used Metabat, a metagenome binning software which clusters the contigs into genome bins based on sequence composition and coverage across multiple samples. This generated a total of 9 bins for 129 and 22 bins for the 133 genome.
 Binning evaluation
-The binning evaluation involves getting basic statistics for each bin such as size and GC content, and verifying what each bin represents and how many genomes in each bin; checking if it contains only one genome per bin or if there is a mix of different organisms etc. CheckM, a quality control tool which produces several reports regarding bins or genomes in a sample and calculates the estimated completeness and contamination. You can see the script we executed for binning evaluation HERE
+The binning evaluation involves getting basic statistics for each bin such as size and GC content, and verifying what each bin represents and how many genomes in each bin; checking if it contains only one genome per bin or if there is a mix of different organisms etc. CheckM, a quality control tool which produces several reports regarding bins or genomes in a sample and calculates the estimated completeness and contamination. You can see the script we executed for binning evaluation [here](checkm_129.sh) and [here](checkm_133.sh)
 
 CheckM among others,reported the following:
 
