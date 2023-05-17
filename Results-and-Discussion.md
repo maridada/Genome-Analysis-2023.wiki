@@ -31,7 +31,14 @@ Not only are the reads in the trimmed DNA data more dense with smaller confidenc
 
 # Preprocessing: Trimming of RNA Data
 
-We utilized a program called Trimmomatic to enhance the quality of our RNA reads. Single-end or paired-end Illumina reads are used as input by Trimmomatic, which generates trimmed data with higher quality ratings as output. We used Trimmomatic's pair-end mode since Illumina HiSeq produced readings in our situation that were paired-end. This mode takes two files as input and outputs four files—two for the "paired" output and two for the "unpaired" output. After trimming our RNA samples, the data definitely looks better. 
+We utilized a program called Trimmomatic to enhance the quality of our RNA reads. Single-end or paired-end Illumina reads are used as input by Trimmomatic, which generates trimmed data with higher quality ratings as output. We used Trimmomatic's pair-end mode since Illumina HiSeq produced readings in our situation that were paired-end. Trimming the RNA data results in fewer reads, which reduces the coverage, but improves the data quality thus resulting in a better mapping which we did with this command:
+`trimmomatic PE SRR4342137.1.fastq.gz SRR4342137.2.fastq.gz SRR4342137.1.T-for-P.fastq.gz SRR4342137.1.T-for-UP.fastq.gz SRR4342137.2.T-rev-P.fastq.gz SRR4342137.2.T-rev-UP.fastq.gz LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36 ILLUMINACLIP:/sw/apps/bioinfo/trimmomatic/0.39/rackham/adapters/TruSeq3-PE.fa:2:30:10`
+
+LEADING: If a read's quality is below a certain level, remove bases before starting it.
+TRAILING: If a read is of poor quality, remove the bases at the end of it.
+SLIDINGWINDOW: scans from the 5” end and cuts the read if the threshold drops below a specified level. This mode takes two files as input and outputs four files—two for the "paired" output and two for the "unpaired" output.
+
+After trimming our RNA samples, the data definitely looks better. Our code [here]
  
 ### RNA trimmed:
 ![image](https://github.com/maridada/Genome-Analysis-2023/assets/128643923/9a543762-57d3-490a-959a-7335d058003b)
@@ -89,8 +96,6 @@ CheckM among others,reported the following:
 
 
 CheckM, identify the genes in a sequence, as it places a genome (in this case bins) on a tree and then by using phylogenetic analysis, classifies sets of genes that should be present in the genome. It takes into account the contamination and completeness of the sample. Those two values are estimated "by marker genes that are specific to a genome's inferred lineage within a reference genome tree"4. Contamination and completeness are percentages indicating genome/bin quality. Contamination in a sample can be a result of multiple sources, including the samples themselves during selection or laboratory contamination.
-Based on the above table, we have an initial, informative map about our sample. Even though a number of bins are unrecognizable, we can see a basic taxonomic ID containing bacteria and archaea with many of them describing information such as phylum, class and order. We can use this output as a helper, when we try to reconstruct the phylogenetic tree of the samples.
-
 
 # Functional annotation
 Next step of our analysis is the annotation of the bins. Each bin contains, among others, genetic material which encodes into proteins. For annotation, we used Prokka, a tool that can recognize and label useful genomic information with the below command. The full script for Prokka [here]
@@ -102,7 +107,7 @@ Prokka with the help of external prediction tools can identify the position of g
 
  
 # Basic phylogenetic placement of bins (Taxonomic ID).
-We must construct a phylogeny in order to examine the relationships and evolutionary history of our organisms. We will be able to track the evolutionary development of our bins, their heritable characteristics, and those of other closely related creatures in this way. For this we used Phylophlan, a tool which is used for reconstructing phylogenetic trees and it is especially indicated for metagenomic analyses. ur script for Phylophlan here
+We must construct a phylogeny in order to examine the relationships and evolutionary history of our organisms. We will be able to track the evolutionary development of our bins, their heritable characteristics, and those of other closely related creatures in this way. For this we used Phylophlan, a tool which is used for reconstructing phylogenetic trees and it is especially indicated for metagenomic analyses. Our script for Phylophlan {here}
 We inserted our bins in the tree of life and Phylophlan produced the following trees: 
 ![image](https://github.com/maridada/Genome-Analysis-2023/assets/128643923/6d91ad0f-a8b7-4e06-bd36-8fdb0899d900)
 
@@ -110,10 +115,10 @@ We inserted our bins in the tree of life and Phylophlan produced the following t
 
  
 We can observe bins grouping together forming closely related neighbors, as well as bins creating their own clade. This is logical as our genomes reside in the same environment and they are closely related.
-For more information and deeper understanding of the phylogenetic placement of each bin, take a look of the next block, Analyses of activity of different bins.
 
 
-# Analyses of expression level of different bins
+
+# Analyses of the expression level of different bins
 With the aid of BWA, a method for aligning low-divergent sequences against a reference genome, we first looked into the expression level in each RNA sample for each bin. Then, using HTSeq, we looked at the differential expression in each bin. This program reports the quantitative changes in expression levels between samples and is used to count reads that correspond to genomes..
 The scripts for BWA and HTSeq [here] and [here]
 
