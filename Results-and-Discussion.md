@@ -78,8 +78,7 @@ The binning evaluation involves getting basic statistics for each bin such as si
 
 ![image](https://github.com/maridada/Genome-Analysis-2023/assets/128643923/802d6cf5-7dab-4153-8121-5801827b84e8)
 
- You can see the script we executed for binning evaluation [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/checkm_133.sh) and [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/checkm_129.sh)
-
+ You can see the script we executed for binning evaluation [here](https://github.com/maridada/Genome-Analysis-2023/blob/b52f13b54a68bbcce02753937cd204f2c4f9837d/genome_analysis/DNA_data/06_checkm/checkm.sh) and [here](https://github.com/maridada/Genome-Analysis-2023/blob/b52f13b54a68bbcce02753937cd204f2c4f9837d/genome_analysis/DNA_data/06_checkm/checkmplots.sh)
 CheckM among others,reported the following:
 
 |    Bin    |       GC       |     GC std    | Genome size | # ambiguous bases | # scaffolds | # contigs | Longest scaffold | Longest contig | N50 (scaffolds) | N50 (contigs) | Mean scaffold length | Mean contig length | Coding density | Translation table | # predicted genes |
