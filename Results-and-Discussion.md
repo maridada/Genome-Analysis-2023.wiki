@@ -73,7 +73,12 @@ Based on these observations, the assembly appears to have several misassemblies,
 After assembling reads, we have to distinguish the different organisms that are present in our sample. For this task, we used Metabat, a metagenome binning software which clusters the contigs into genome bins based on sequence composition and coverage across multiple samples. This generated a total of 9 bins for 129 and 22 bins for the 133 genome. Full script [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/bin_script_129.sh) and [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/bin_script_133.sh)
 
 ##Binning evaluation
-The binning evaluation involves getting basic statistics for each bin such as size and GC content, and verifying what each bin represents and how many genomes in each bin; checking if it contains only one genome per bin or if there is a mix of different organisms etc. CheckM, a quality control tool which produces several reports regarding bins or genomes in a sample and calculates the estimated completeness and contamination. You can see the script we executed for binning evaluation [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/checkm_133.sh) and [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/checkm_129.sh)
+The binning evaluation involves getting basic statistics for each bin such as size and GC content, and verifying what each bin represents and how many genomes in each bin; checking if it contains only one genome per bin or if there is a mix of different organisms etc. CheckM, a quality control tool which produces several reports regarding bins or genomes in a sample and calculates the estimated completeness and contamination.
+![bin_qa_plot](https://github.com/maridada/Genome-Analysis-2023/assets/128643923/68e609ab-b060-49dc-95d3-d7c200b26573)
+
+![image](https://github.com/maridada/Genome-Analysis-2023/assets/128643923/802d6cf5-7dab-4153-8121-5801827b84e8)
+
+ You can see the script we executed for binning evaluation [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/checkm_133.sh) and [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/checkm_129.sh)
 
 CheckM among others,reported the following:
 
