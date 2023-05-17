@@ -21,7 +21,7 @@ ________________________________________
 Quality Check
 It is not advisable to use the raw data as the quality of the reads may not be perfect, as such we were provided with already trimmed reads to run analyses
 As we know, as it is recommended to evaluate the quality of our data before we begin. This is by the use of data tools e.g. Fast QC. In this case we used the FastQC software to check the quality of DNA and RNA reads (even though the DNA reads is already trimmed and RNA is not). 
-This was done by running the below command:
+This was done by running the below command and full script [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/01_fastqc.sh):
 
 `fastqc SRR4342137.1.fastq.gz SRR4342137.2.fastq.gz SRR4342139.1.fastq.gz SRR4342139.2.fastq.gz`
 
@@ -38,37 +38,41 @@ Not only are the reads in the trimmed DNA data more dense with smaller confidenc
 
 We utilized a program called Trimmomatic to enhance the quality of our RNA reads. Single-end or paired-end Illumina reads are used as input by Trimmomatic, which generates trimmed data with higher quality ratings as output. We used Trimmomatic's pair-end mode since Illumina HiSeq produced readings in our situation that were paired-end. Trimming the RNA data results in fewer reads, which reduces the coverage, but improves the data quality thus resulting in a better mapping which we did with this command:
 `trimmomatic PE SRR4342137.1.fastq.gz SRR4342137.2.fastq.gz SRR4342137.1.T-for-P.fastq.gz SRR4342137.1.T-for-UP.fastq.gz SRR4342137.2.T-rev-P.fastq.gz SRR4342137.2.T-rev-UP.fastq.gz LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36 ILLUMINACLIP:/sw/apps/bioinfo/trimmomatic/0.39/rackham/adapters/TruSeq3-PE.fa:2:30:10`
-
+Full script and parameters below [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/Codes/trimmomatic.sh)
+ 
 LEADING: If a read's quality is below a certain level, remove bases before starting it.
 TRAILING: If a read is of poor quality, remove the bases at the end of it.
 SLIDINGWINDOW: scans from the 5” end and cuts the read if the threshold drops below a specified level. This mode takes two files as input and outputs four files—two for the "paired" output and two for the "unpaired" output.
 
-After trimming our RNA samples, the data definitely looks better. Our code [here]
- 
+After trimming our RNA samples, the data definitely looks better. 
 ### RNA trimmed:
 ![image](https://github.com/maridada/Genome-Analysis-2023/assets/128643923/9a543762-57d3-490a-959a-7335d058003b)
 
    
 
 # Metagenome assembly and Evaluation
-Metagenome assembly is the process of reconstructing genomes from metagenomic sequencing data. Individual DNA sequences are pieced together to create genes or organisms. An assembler uses reads in order to create contigs, contigs to create scaffolds and finally scaffolds to produce the reconstructed sequence. We used Megahit with the below command, using the trimmed RNA paired sequences as the input files and the below parameters:
-megahit --kmin-1pass --k-list 59,79,99 -1 SRR4342129_1.paired.trimmed.fastq.gz -2 SRR4342129_2.paired.trimmed.fastq.gz -t 4 -o SRR4342129_megahit_out
+Metagenome assembly is the process of reconstructing genomes from metagenomic sequencing data. Individual DNA sequences are pieced together to create genes or organisms. An assembler uses reads in order to create contigs, contigs to create scaffolds and finally scaffolds to produce the reconstructed sequence. We used Megahit with the below command, using the trimmed RNA paired sequences as the input files and full script [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/megahit_script.sh):
+`megahit --kmin-1pass --k-list 59,79,99 -1 SRR4342129_1.paired.trimmed.fastq.gz -2 SRR4342129_2.paired.trimmed.fastq.gz -t 4 -o SRR4342129_megahit_out`
+
 The output was a final.contigs.fa file which was used as the input file in Metaquast. Metaquast was used to evaluate the assembly process, by comparing assemblies based on alignments to close references and produces reports and plots with the below code and results:
 `metaquast.py -t 4 /home/mariada/genome_analysis/DNA_trim/03_megahit/SRR4342129_megahit_out/final.contigs.fa -o /home/mariada/genome_analysis/DNA_trim/07_metaquast/129_mq`
+
+full script [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/Codes/metaquast.sh)
 
 ![image](https://github.com/maridada/Genome-Analysis-2023/assets/128643923/05ac2001-60c0-4db4-b152-767c66ea03d6)
 
 Based on these observations, the assembly appears to have several misassemblies, a significant number of unaligned and potentially misassembled contigs, and relatively high mismatch and indel rates. These factors collectively indicate that the assembly may have limitations.
-Genome fraction: The assembled metagenome represents only 0.053% of the combined reference.
-Misassemblies: The presence of 10 misassemblies which seem to be categorized as interspecies translocations.
-Misassembled contigs: Out of the total misassemblies, 7 contigs are identified as misassembled. These contigs likely contain errors or inaccuracies in their assembly.
-Unaligned contigs: The assembly includes a significant number of unaligned contigs. Specifically, there are 56,498 fully unaligned contigs with a total length of 57,346,382 bp. Additionally, there are 86 partially unaligned contigs with a length of 124,285 bp. These unaligned contigs indicate portions of the assembly that do not align to any reference genomes.
-Mismatches and indels: The assembly has 4,916 mismatches and 132 indels. The length of the indels is reported as 220 bp. The number of mismatches per 100 kbp is 4,538.53, and the number of indels per 100 kbp is 121.86. This suggests the presence of errors, variations, or gaps within the assembled sequences. This high number of mismatches and indels per 100 kbp suggests the presence of errors, variations, or gaps within the assembled sequences.
-Duplication ratio: The duplication ratio of 1.919 suggests the presence of duplications or repetitive regions in the assembly.
+* Genome fraction: The assembled metagenome represents only 0.053% of the combined reference.
+* Misassemblies: The presence of 10 misassemblies which seem to be categorized as interspecies translocations.
+* Misassembled contigs: Out of the total misassemblies, 7 contigs are identified as misassembled. These contigs likely contain errors or inaccuracies in their assembly.
+* Unaligned contigs: The assembly includes a significant number of unaligned contigs. Specifically, there are 56,498 fully unaligned contigs with a total length of 57,346,382 bp. Additionally, there are 86 partially unaligned contigs with a length of 124,285 bp. These unaligned contigs indicate portions of the assembly that do not align to any reference genomes.
+* Mismatches and indels: The assembly has 4,916 mismatches and 132 indels. The length of the indels is reported as 220 bp. The number of mismatches per 100 kbp is 4,538.53, and the number of indels per 100 kbp is 121.86. This suggests the presence of errors, variations, or gaps within the assembled sequences. This high number of mismatches and indels per 100 kbp suggests the presence of errors, variations, or gaps within the assembled sequences.
+* Duplication ratio: The duplication ratio of 1.919 suggests the presence of duplications or repetitive regions in the assembly.
 
 # Binning
-After assembling reads, we have to distinguish the different organisms that are present in our sample. For this task, we used Metabat, a metagenome binning software which clusters the contigs into genome bins based on sequence composition and coverage across multiple samples. This generated a total of 9 bins for 129 and 22 bins for the 133 genome.
-Binning evaluation
+After assembling reads, we have to distinguish the different organisms that are present in our sample. For this task, we used Metabat, a metagenome binning software which clusters the contigs into genome bins based on sequence composition and coverage across multiple samples. This generated a total of 9 bins for 129 and 22 bins for the 133 genome. Full script [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/bin_script_129.sh) and [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/bin_script_133.sh)
+
+##Binning evaluation
 The binning evaluation involves getting basic statistics for each bin such as size and GC content, and verifying what each bin represents and how many genomes in each bin; checking if it contains only one genome per bin or if there is a mix of different organisms etc. CheckM, a quality control tool which produces several reports regarding bins or genomes in a sample and calculates the estimated completeness and contamination. You can see the script we executed for binning evaluation [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/checkm_133.sh) and [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/checkm_129.sh)
 
 CheckM among others,reported the following:
@@ -103,7 +107,7 @@ CheckM among others,reported the following:
 CheckM, identify the genes in a sequence, as it places a genome (in this case bins) on a tree and then by using phylogenetic analysis, classifies sets of genes that should be present in the genome. It takes into account the contamination and completeness of the sample. Those two values are estimated "by marker genes that are specific to a genome's inferred lineage within a reference genome tree"4. Contamination and completeness are percentages indicating genome/bin quality. Contamination in a sample can be a result of multiple sources, including the samples themselves during selection or laboratory contamination.
 
 # Functional annotation
-Next step of our analysis is the annotation of the bins. Each bin contains, among others, genetic material which encodes into proteins. For annotation, we used Prokka, a tool that can recognize and label useful genomic information with the below command. The full script for Prokka [here]
+Next step of our analysis is the annotation of the bins. Each bin contains, among others, genetic material which encodes into proteins. For annotation, we used Prokka, a tool that can recognize and label useful genomic information with the below command. The full script for Prokka [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/08_prokka.sh)
 
 `prokka --prefix $file $in_dir_129/$file.fa --outdir $out_dir_129/$file`
 
@@ -112,7 +116,7 @@ Prokka with the help of external prediction tools can identify the position of g
 
  
 # Basic phylogenetic placement of bins (Taxonomic ID).
-We must construct a phylogeny in order to examine the relationships and evolutionary history of our organisms. We will be able to track the evolutionary development of our bins, their heritable characteristics, and those of other closely related creatures in this way. For this we used Phylophlan, a tool which is used for reconstructing phylogenetic trees and it is especially indicated for metagenomic analyses. Our script for Phylophlan {here}
+We must construct a phylogeny in order to examine the relationships and evolutionary history of our organisms. We will be able to track the evolutionary development of our bins, their heritable characteristics, and those of other closely related creatures in this way. For this we used Phylophlan, a tool which is used for reconstructing phylogenetic trees and it is especially indicated for metagenomic analyses. Our script for Phylophlan [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/phylophlan.sh)
 We inserted our bins in the tree of life and Phylophlan produced the following trees: 
 ![image](https://github.com/maridada/Genome-Analysis-2023/assets/128643923/6d91ad0f-a8b7-4e06-bd36-8fdb0899d900)
 
@@ -125,6 +129,18 @@ We can observe bins grouping together forming closely related neighbors, as well
 
 # Analyses of the expression level of different bins
 With the aid of BWA, a method for aligning low-divergent sequences against a reference genome, we first looked into the expression level in each RNA sample for each bin. Then, using HTSeq, we looked at the differential expression in each bin. This program reports the quantitative changes in expression levels between samples and is used to count reads that correspond to genomes..
-The scripts for BWA and HTSeq [here] and [here]
+The scripts for BWA and HTSeq [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/map_BWA.sh) and [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/htseq.sh)
 
+|  Bin  | __no_feature | __too_low_aQual | __not_aligned |
+|-------|--------------|-----------------|---------------|
+| Bin_1 |     4604     |       328       |    834911     |
+| Bin_2 |    50032     |      7332       |    782479     |
+| Bin_3 |     2853     |       199       |    836791     |
+| Bin_4 |     409      |       62        |    839372     |
+| Bin_5 |     1171     |       92        |    838580     |
+| Bin_6 |      97      |       33        |    839713     |
+| Bin_7 |     3775     |       212       |    835856     |
+| Bin_8 |    58049     |      7462       |    774332     |
+| Bin_9 |     3858     |      1392       |    834593     |
 
+These results provide insights into the composition and quality of the analyzed metagenomic data for each bin. It suggests the presence of potentially novel sequences (Bin_1 & 2), variations in alignment quality, and the overall success (or inability) of mapping reads to known features. 
