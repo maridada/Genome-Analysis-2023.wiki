@@ -57,7 +57,7 @@ Duplication ratio: The duplication ratio of 1.919 suggests the presence of dupli
 # Binning
 After assembling reads, we have to distinguish the different organisms that are present in our sample. For this task, we used Metabat, a metagenome binning software which clusters the contigs into genome bins based on sequence composition and coverage across multiple samples. This generated a total of 9 bins for 129 and 22 bins for the 133 genome.
 Binning evaluation
-The binning evaluation involves getting basic statistics for each bin such as size and GC content, and verifying what each bin represents and how many genomes in each bin; checking if it contains only one genome per bin or if there is a mix of different organisms etc. CheckM, a quality control tool which produces several reports regarding bins or genomes in a sample and calculates the estimated completeness and contamination. You can see the script we executed for binning evaluation [here](checkm_129.sh) and [here](checkm_133.sh)
+The binning evaluation involves getting basic statistics for each bin such as size and GC content, and verifying what each bin represents and how many genomes in each bin; checking if it contains only one genome per bin or if there is a mix of different organisms etc. CheckM, a quality control tool which produces several reports regarding bins or genomes in a sample and calculates the estimated completeness and contamination. You can see the script we executed for binning evaluation [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/checkm_133.sh) and [here](https://github.com/maridada/Genome-Analysis-2023/blob/main/checkm_129.sh)
 
 CheckM among others,reported the following:
 
